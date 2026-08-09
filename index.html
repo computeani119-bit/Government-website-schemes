@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setu &mdash; Find the schemes you qualify for</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="seal-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="seal-svg">
+            <circle cx="50" cy="50" r="46" class="seal-ring" />
+            <circle cx="50" cy="50" r="3" class="seal-hub" />
+            <g class="seal-spokes"></g>
+        </svg>
+    </div>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <div class="brand">
+                <span class="brand-mark">सेतु</span>
+                <span class="brand-name">Setu<span class="brand-dot">.</span></span>
+            </div>
+            <p class="brand-tag">a bridge to the scheme you're already entitled to</p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero wrap">
+            <p class="eyebrow">Government Scheme Eligibility &mdash; Form GS&#8209;01</p>
+            <h1 class="hero-title">You may already<br>qualify for support.<br><span class="hero-em">Let's check.</span>
+            </h1>
+            <p class="hero-sub">Answer a short form once. We match your details against scheme eligibility rules and
+                show exactly what you're entitled to, and what you're missing.</p>
+            <a href="#form" class="btn btn-primary">Start the eligibility check &rarr;</a>
+            <div class="hero-meta">
+                <div class="hero-meta-item"><span class="hero-meta-num" id="schemeCount">0</span><span
+                        class="hero-meta-label">schemes indexed</span></div>
+                <div class="hero-meta-item"><span class="hero-meta-num">2 min</span><span class="hero-meta-label">to
+                        complete</span></div>
+                <div class="hero-meta-item"><span class="hero-meta-num">0</span><span class="hero-meta-label">data
+                        stored on a server</span></div>
+            </div>
+        </section>
+
+        <!-- LIVE / ONGOING SCHEMES -->
+        <section class="live-section" id="live">
+            <div class="wrap">
+                <p class="eyebrow">Currently running</p>
+                <h2 class="live-title">Ongoing government schemes</h2>
+                <p class="live-sub">Pulled from data.gov.in. This list isn't matched to you yet — run the eligibility
+                    check below for a personal result.</p>
+                <div class="live-list" id="liveList">
+                    <p class="live-status" id="liveStatus">Loading ongoing schemes&hellip;</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <section class="form-section" id="form">
+            <div class="wrap">
+
+                <div class="progress-rail" aria-hidden="true">
+                    <div class="progress-step active" data-step="1"><span>01</span>Identity</div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2"><span>02</span>Economic profile</div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3"><span>03</span>Documents held</div>
+                </div>
+
+                <form id="eligibilityForm" novalidate>
+
+                    <!-- STEP 1 -->
+                    <fieldset class="form-step active" data-step="1">
+                        <legend class="step-legend">Tell us who you are</legend>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" min="0" max="120" placeholder="e.g. 24"
+                                    required>
+                            </div>
+                            <div class="field">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="state">State / UT</label>
+                                <select id="state" name="state" required>
+                                    <option value="" disabled selected>Select your state</option>
+                                    <option value="andaman-and-nicobar">Andaman and Nicobar Islands</option>
+                                    <option value="andhra-pradesh">Andhra Pradesh</option>
+                                    <option value="arunachal-pradesh">Arunachal Pradesh</option>
+                                    <option value="assam">Assam</option>
+                                    <option value="bihar">Bihar</option>
+                                    <option value="chandigarh">Chandigarh</option>
+                                    <option value="chhattisgarh">Chhattisgarh</option>
+                                    <option value="dadra-and-nagar-haveli">Dadra and Nagar Hav
+                                    <option value="daman and diu"> Daman and Diu</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="goa">Goa</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="haryana">Haryana</option>
+                                    <option value="himachal-pradesh">Himachal Pradesh</option>
+                                    <option value="jammu-and-kashmir">Jammu and Kashmir</option>
+                                    <option value="jharkhand">Jharkhand</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="kerala">Kerala</option>
+                                    <option value="ladakh">Ladakh</option>
+                                    <option value="lakshadweep">Lakshadweep</option>
+                                    <option value="madhya-pradesh">Madhya Pradesh</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="uttar pradesh">Uttar pradesh</option>
+                                    <option value="west bengal ">West bengal </option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="area">Residence</label>
+                                <select id="area" name="area" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="rural">Rural</option>
+                                    <option value="urban">Urban</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="category">Social category</label>
+                            <select id="category" name="category" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="general">General</option>
+                                <option value="obc">OBC</option>
+                                <option value="sc">SC</option>
+                                <option value="st">ST</option>
+                                <option value="minority">Minority</option>
+                            </select>
+                        </div>
+
+                        <div class="step-actions">
+                            <span></span>
+                            <button type="button" class="btn btn-primary btn-next">Next &rarr;</button>
+                        </div>
+                    </fieldset>
+
+                    <!-- STEP 2 -->
+                    <fieldset class="form-step" data-step="2">
+                        <legend class="step-legend">Your economic &amp; occupational profile</legend>
+
+                        <div class="field">
+                            <label for="income">Annual family income (&#8377;)</label>
+                            <input type="number" id="income" name="income" min="0" step="1000" placeholder="e.g. 180000"
+                                required>
+                        </div>
+
+                        <div class="field">
+                            <label for="occupation">Primary occupation</label>
+                            <select id="occupation" name="occupation" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="student">Student</option>
+                                <option value="farmer">Farmer / agricultural worker</option>
+                                <option value="unemployed">Unemployed / job seeker</option>
+                                <option value="self-employed">Self-employed / entrepreneur</option>
+                                <option value="organised-sector">Organised sector employee</option>
+                                <option value="unorganised-sector">Unorganised sector / daily wage worker</option>
+                                <option value="homemaker">Homemaker</option>
+                                <option value="retired">Retired</option>
+                            </select>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field field-check">
+                                <label class="check-label">
+                                    <input type="checkbox" id="disability" name="disability">
+                                    <span>I have a certified disability</span>
+                                </label>
+                            </div>
+                            <div class="field field-check">
+                                <label class="check-label">
+                                    <input type="checkbox" id="bpl" name="bpl">
+                                    <span>My family holds a BPL / ration card</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-ghost btn-prev">&larr; Back</button>
+                            <button type="button" class="btn btn-primary btn-next">Next &rarr;</button>
+                        </div>
+                    </fieldset>
+
+                    <!-- STEP 3 -->
+                    <fieldset class="form-step" data-step="3">
+                        <legend class="step-legend">Documents you currently hold</legend>
+                        <p class="step-hint">Check everything you have on hand. Schemes below will tell you exactly
+                            which document is still missing.</p>
+
+                        <div class="doc-grid" id="docGrid">
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="aadhaar"><span>Aadhaar card</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="income-certificate"><span>Income certificate</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="caste-certificate"><span>Caste certificate</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="ration-card"><span>Ration / BPL card</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="bank-account"><span>Bank account (linked to Aadhaar)</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="land-record"><span>Land record / Khatauni</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="disability-certificate"><span>Disability certificate</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="domicile-certificate"><span>Domicile certificate</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents"
+                                    value="marksheet"><span>Latest marksheet</span></label>
+                            <label class="doc-chip"><input type="checkbox" name="documents" value="voter-id"><span>Voter
+                                    ID</span></label>
+                        </div>
+
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-ghost btn-prev">&larr; Back</button>
+                            <button type="submit" class="btn btn-primary btn-submit">Check my eligibility
+                                &rarr;</button>
+                        </div>
+                    </fieldset>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section class="results-section" id="results" hidden>
+            <div class="wrap">
+                <p class="eyebrow">Result of Form GS&#8209;01</p>
+                <h2 class="results-title">Here's where you stand</h2>
+                <p class="results-sub" id="resultsSummary"></p>
+
+                <div class="results-tabs">
+                    <button class="tab-btn active" data-tab="eligible">Eligible <span
+                            id="countEligible">0</span></button>
+                    <button class="tab-btn" data-tab="partial">Missing a document <span
+                            id="countPartial">0</span></button>
+                    <button class="tab-btn" data-tab="ineligible">Not eligible <span
+                            id="countIneligible">0</span></button>
+                </div>
+
+                <div class="results-list" id="resultsList"></div>
+
+                <button class="btn btn-ghost" id="restartBtn">&larr; Start over</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>Setu is a self-contained reference tool. Scheme data below is a starter sample &mdash; replace
+                <code>schemes-data.js</code> with verified rules from official sources before relying on this for real
+                applications.</p>
+            <p class="footer-fine">Built with plain HTML, CSS and JavaScript. No frameworks, no server, no data leaves
+                your browser.</p>
+        </div>
+    </footer>
+
+    <!-- CHAT WIDGET -->
+    <button class="chat-toggle" id="chatToggle" aria-label="Open form help chat" aria-expanded="false">
+        <svg viewBox="0 0 24 24" class="chat-icon-open" aria-hidden="true">
+            <path d="M4 4h16v12H7l-3 3V4z" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linejoin="round" />
+        </svg>
+        <svg viewBox="0 0 24 24" class="chat-icon-close" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+        </svg>
+    </button>
+
+    <div class="chat-panel" id="chatPanel" hidden>
+        <div class="chat-header">
+            <div>
+                <p class="chat-header-title">Filling help</p>
+                <p class="chat-header-sub">Ask in simple English or Hindi</p>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble bot">Namaste! I can help you fill this form. Ask me anything &mdash; for example,
+                "what is an income certificate?" or "where do I get a caste certificate?"</div>
+        </div>
+        <form class="chat-input-row" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Type your question&hellip;" autocomplete="off">
+            <button type="submit" class="btn btn-primary chat-send">Send</button>
+        </form>
+    </div>
+
+    <script src="schemes-data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
