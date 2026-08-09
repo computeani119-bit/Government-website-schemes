@@ -38,9 +38,9 @@
   }
   loadLiveSchemes();
 
-  /* ---------- Chat widget ---------- */
+  /* ---------- Chat widget (docked dropdown under the header) ---------- */
   const chatToggle = document.getElementById("chatToggle");
-  const chatPanel = document.getElementById("chatPanel");
+  const chatDropdown = document.getElementById("chatDropdown");
   const chatMessages = document.getElementById("chatMessages");
   const chatForm = document.getElementById("chatForm");
   const chatInput = document.getElementById("chatInput");
@@ -49,30 +49,9 @@
 
   chatToggle.addEventListener("click", () => {
     chatOpen = !chatOpen;
-    chatPanel.hidden = !chatOpen;
-    chatToggle.classList.toggle("open", chatOpen);
+    chatDropdown.hidden = !chatOpen;
     chatToggle.setAttribute("aria-expanded", String(chatOpen));
     if (chatOpen) chatInput.focus();
-  });
-
-  function closeChat() {
-    if (!chatOpen) return;
-    chatOpen = false;
-    chatPanel.hidden = true;
-    chatToggle.classList.remove("open");
-    chatToggle.setAttribute("aria-expanded", "false");
-  }
-
-  // Close on outside click so the panel can never sit on top of a form
-  // button (like Next) and silently swallow the click.
-  document.addEventListener("click", (ev) => {
-    if (!chatOpen) return;
-    if (chatPanel.contains(ev.target) || chatToggle.contains(ev.target)) return;
-    closeChat();
-  });
-
-  document.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape") closeChat();
   });
 
   function addBubble(text, who) {
