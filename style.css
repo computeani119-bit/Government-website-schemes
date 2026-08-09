@@ -1,33 +1,48 @@
 /* ===== Tokens ===== */
 :root{
-  --paper: #FAF6EC;
-  --paper-raised: #FFFFFF;
-  --ink: #21242B;
-  --ink-soft: #5B5A52;
-  --indigo: #1F3358;
-  --indigo-deep: #142240;
-  --saffron: #D98A34;
-  --saffron-soft: #F1DDBC;
-  --green: #33553B;
-  --green-soft: #E4ECE1;
-  --rust: #9C4530;
-  --rust-soft: #F1E1D6;
-  --rule: #DCD4C1;
-  --rule-strong: #B9AF98;
+  --paper: #f8faf8;
+  --paper-raised: #ffffff;
+
+  --ink: #17202a;
+  --ink-soft: #5f6870;
+
+  /* Indian Tricolour */
+  --saffron: #FF9933;
+  --saffron-soft: #fff0df;
+
+  --green: #138808;
+  --green-soft: #e7f5e4;
+
+  /* Ashoka Chakra */
+  --indigo: #000080;
+  --indigo-deep: #000066;
+
+  --rust: #c0392b;
+  --rust-soft: #fbe9e7;
+
+  --rule: #d8ddd8;
+  --rule-strong: #aeb7ae;
 
   --display: "Source Serif 4", Georgia, serif;
   --body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --radius: 3px;
+  --radius: 5px;
   --wrap: 880px;
 }
 
 *{ box-sizing: border-box; }
 html{ scroll-behavior: smooth; }
 body{
+  
   margin:0;
-  background: var(--paper);
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255,153,51,0.08) 0%,
+      rgba(255,255,255,0.95) 45%,
+      rgba(19,136,8,0.06) 100%
+    );
   color: var(--ink);
   font-family: var(--body);
   line-height:1.5;
@@ -391,4 +406,28 @@ input:focus, select:focus{ outline: 2px solid var(--saffron); outline-offset: 1p
   .header-inner{ flex-direction:column; align-items:flex-start; }
   .chat-toggle{ margin-left:0; }
   .seal-mark{ width:160px; height:160px; right:-40px; bottom:-40px; opacity:0.35; }
+}
+.site-header{
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--rule);
+  background: #fff;
+}
+
+.site-header::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    #FF9933 0%,
+    #FF9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  );
 }

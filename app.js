@@ -369,3 +369,11 @@
   });
 
 })();
+const stateSelect = document.getElementById("state");
+
+INDIAN_STATES.forEach(s => {
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = s;
+    stateSelect.appendChild(opt);
+});
